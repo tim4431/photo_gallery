@@ -1,0 +1,113 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>照片墙预览器</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <main class="workspace">
+      <header class="topbar">
+        <h1>照片墙预览</h1>
+        <div id="status" class="status">准备就绪</div>
+      </header>
+      <section class="wall-wrap">
+        <div id="wall" class="wall" aria-label="照片墙画布"></div>
+      </section>
+    </main>
+
+    <aside class="sidebar">
+      <h2>配置</h2>
+
+      <section class="group">
+        <h3>墙面与布局</h3>
+        <div class="inline">
+          <label>最小距离 d (cm)
+            <input id="minGap" type="number" min="0" step="0.1" value="3" />
+          </label>
+          <label class="check">
+            <input id="gravityMode" type="checkbox" />
+            引力聚拢
+          </label>
+        </div>
+        <p class="hint">墙面固定为 220cm × 130cm</p>
+      </section>
+
+      <section class="group">
+        <h3>相框模板</h3>
+        <div class="inline">
+          <label>相框种类
+            <select id="frameType">
+              <option value="oak">橡木</option>
+              <option value="matte-black">磨砂黑</option>
+              <option value="gallery-white">画廊白</option>
+              <option value="metal">金属银</option>
+            </select>
+          </label>
+          <label>预设搜索
+            <input id="presetSearch" type="text" placeholder="4x6 / 5x7 / inch..." />
+          </label>
+        </div>
+        <div id="presetGrid" class="preset-grid"></div>
+        <div class="inline">
+          <label>外侧宽 (cm)
+            <input id="outerW" type="number" min="1" step="0.1" value="30" />
+          </label>
+          <label>外侧高 (cm)
+            <input id="outerH" type="number" min="1" step="0.1" value="22" />
+          </label>
+        </div>
+        <div class="inline">
+          <label>内侧宽 (cm)
+            <input id="innerW" type="number" min="1" step="0.1" value="24" />
+          </label>
+          <label>内侧高 (cm)
+            <input id="innerH" type="number" min="1" step="0.1" value="16" />
+          </label>
+        </div>
+
+        <p class="hint">左键双击墙上相框可横竖切换，拖拽模板到墙上添加</p>
+        <div id="paletteFrame" class="palette-frame" role="button" tabindex="0">
+          <div class="palette-shell">
+            <div class="palette-inner"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="group">
+        <h3>配置文件</h3>
+        <div class="row">
+          <button id="downloadBtn" type="button">下载配置</button>
+          <button id="importBtn" type="button">导入配置</button>
+          <input id="fileInput" type="file" accept="application/json" hidden />
+        </div>
+        <div class="row">
+          <button id="clearBtn" class="danger" type="button">清空墙面</button>
+        </div>
+      </section>
+    </aside>
+  </div>
+
+  <template id="frameTemplate">
+    <article class="frame" aria-label="照片相框">
+      <button class="frame-lock" type="button" aria-label="锁定或解锁相框">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path class="lock-open" d="M17 9h-1V7a4 4 0 0 0-8 0h2a2 2 0 1 1 4 0v2H7a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2Zm0 10H7v-8h10v8Z"/>
+          <path class="lock-closed" d="M17 9h-1V7a4 4 0 0 0-8 0v2H7a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2Zm-3-2a2 2 0 0 0-4 0v2h4V7Zm3 12H7v-8h10v8Z"/>
+        </svg>
+      </button>
+      <button class="frame-remove" type="button" aria-label="删除相框">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M18.3 7.1a1 1 0 0 0-1.4 0L12 12l-4.9-4.9a1 1 0 1 0-1.4 1.4l4.9 4.9-4.9 4.9a1 1 0 1 0 1.4 1.4l4.9-4.9 4.9 4.9a1 1 0 0 0 1.4-1.4L13.4 13l4.9-4.9a1 1 0 0 0 0-1.4Z"/>
+        </svg>
+      </button>
+      <div class="frame-inner"></div>
+      <div class="frame-meta"></div>
+    </article>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
